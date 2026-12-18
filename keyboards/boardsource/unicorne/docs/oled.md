@@ -6,8 +6,7 @@ pixels and 1-bit. The screens are mounted in portrait, so you see them as
 
 - The **left screen** (master half) shows the greatsword. It shows the active
   layer.
-- The **right screen** shows the spaceship. Its speed follows your WPM. The
-  code is in `unicorne.c`.
+- The **right screen** (secondary half) shows three manga panels in turn.
 
 ## The greatsword
 
@@ -52,6 +51,45 @@ glint runs only while `last_input_activity_elapsed()` is less than
 `oled_write_raw()` marks only the bytes that changed. So a frame with the same
 bytes does not wake the screen.
 
+## The manga panels
+
+The right screen shows three original panels in a dark-fantasy manga style:
+
+1. Eclipse over the horizon.
+2. Rest at sunset.
+3. Eclipse and the swarm.
+
+Each panel shows for 25 s. Then a threshold fade of 1.4 s goes to the next
+panel: 0.7 s out, then 0.7 s in.
+
+### The threshold fade
+
+Each pixel of a panel has a grey level from 0 (black) to 7 (lit). A level
+shows as a hatch pattern of that density. The fade multiplies each level by a
+strength from 0 to 1, then rounds it:
+
+```
+lit = hatch(round(level × strength), x, y)
+```
+
+So the shadow hatching goes first and the solid lines go last, like ink that
+dries. The strength goes from 1 to 0 on the old panel, then from 0 to 1 on the
+new panel.
+
+### Why the cycle pauses when the keyboard is idle
+
+The cycle uses a clock that moves only while the keyboard is active. A frame
+that does not change does not wake the screen, so the right screen sleeps after
+`OLED_TIMEOUT`, together with the left screen. When you type again, the cycle
+continues from where it stopped.
+
+The right half is the secondary half, so it does not see the keys of the left
+half. `SPLIT_ACTIVITY_ENABLE` in `config.h` syncs the activity time between the
+halves, so that `last_input_activity_elapsed()` is correct on the right half.
+`SPLIT_OLED_ENABLE` turns the right screen on and off with the left screen. A
+changed frame calls `oled_on()` locally, so without the pause the right screen
+could wake while the left screen sleeps.
+
 ## How the code works
 
 | File | What it holds |
@@ -60,6 +98,10 @@ bytes does not wake the screen.
 | `greatsword_bitmap.h` | The sword pixels and the layer offsets. **Generated:** do not edit it by hand. |
 | `tooling/sword.go` | The drawing of the sword, and the code that writes `greatsword_bitmap.h`. |
 | `tooling/testdata/greatsword.golden` | The expected sword bytes, as hex, one row on each line. |
+| `panels.c` | The renderer of the right screen. `panels_render()` runs on the secondary half from `oled_task_kb()`. |
+| `panels_bitmap.h` | The levels of the three panels. **Generated:** do not edit it by hand. |
+| `tooling/panels.go` | The drawing of the panels, and the code that writes `panels_bitmap.h`. |
+| `tooling/testdata/panels.golden` | The expected levels, one digit for each pixel, 128 rows for each panel. |
 
 QMK sets `OLED_UPDATE_INTERVAL` to 50 ms on a split keyboard, so the
 animation runs at 20 frames each second.
@@ -74,6 +116,17 @@ This order matches the OLED buffer. Row `v` of the screen is column
 `127 - v` of the buffer, and byte `p` of the row goes to page `p`. So each frame
 is a byte copy, with no bit rotation.
 
+### The panel format
+
+Each panel is 3 bit planes of 512 bytes, in the order of the OLED buffer. Plane
+`b` holds bit `b` of the level of each pixel. So one byte from each plane gives
+the levels of 8 pixels. The three panels use 4608 bytes in all.
+
+The stipple noise in the panels uses an integer hash, not `sin()`. The `sin()`
+of JavaScript and the `sin()` of Go can differ in the last bit, and the noise
+would magnify that difference. The hash gives the same pixels in the canvas, in
+Go and in C.
+
 ## How to change the sword
 
 1. Edit `swordImage()` in `tooling/sword.go`. To move a plate, change
@@ -86,3 +139,17 @@ is a byte copy, with no bit rotation.
 
 The first golden file came from the design canvas "Unicorne OLED layer art"
 (option G). The Go code matches it byte for byte.
+
+## How to change the panels
+
+1. Edit `panelHorizon()`, `panelSunset()` or `panelSwarm()` in
+   `tooling/panels.go`. To add a panel, add its function to `PANEL_MAKERS`.
+2. Run `go test ./... -run TestPanelLevels -update` in `tooling/`. This writes
+   the new golden file.
+3. Run `go run .` in `tooling/`, then `go test ./...`.
+4. To change the hold or the fade time, change `HOLD_MS` or `FADE_MS` in
+   `panels.c`.
+5. Compile and flash both halves.
+
+The first golden file came from the "Manga panels for the right screen" board
+on the design canvas. The Go code matches it level for level.

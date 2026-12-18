@@ -17,7 +17,7 @@
 #define POINTING_DEVICE_INVERT_Y
 #define POINTING_DEVICE_INVERT_X
 
-#define SPLIT_WPM_ENABLE
+#define SPLIT_ACTIVITY_ENABLE
 #define SPLIT_OLED_ENABLE
 
 // RGB Matrix Reactive Configuration
