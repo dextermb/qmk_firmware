@@ -26,9 +26,9 @@ Enter the bootloader in 3 ways:
 
 ## The `rev_1` keymap
 
-The `rev_1` keymap is a personal layout for the 3x6+3 split. A Go program in `tooling/` makes the file `keymaps/rev_1/keymap.json`.
+The `rev_1` keymap is a personal layout for the 3x6+3 split. A Go program in `tooling/` makes the file `keymaps/rev_1/keymap.json`. It also makes `greatsword_bitmap.h`, the art for the left OLED.
 
-Do not edit `keymap.json` directly, because the next run of the generator replaces it. To change the layout, do these steps:
+Do not edit `keymap.json` or `greatsword_bitmap.h` directly, because the next run of the generator replaces them. To change the layout, do these steps:
 
 1. Edit the layers in `tooling/main.go`. `FIRST_HALF` holds the left half and `SECOND_HALF` holds the right half.
 2. Run the tests:
@@ -92,6 +92,10 @@ The thumb keys have the same function on each layer where possible:
 * **Inner keys**: These keys change the layer. The right inner key goes to the next layer. The left inner key goes to the previous layer. On layer 0, the left inner key is `MO(1)`, which gives layer 1 only while you hold it. Layer 3 is the last layer, so its right inner key is empty.
 * **Right middle key**: This key is `KC_ENT` on all layers.
 * **Right outer key**: On layers 1 to 3, this key is `QK_LLCK`, which locks the active layer. For example, hold `MO(1)` and push `QK_LLCK` to stay on layer 1 after you release `MO(1)`.
+
+### OLED screens
+
+The left screen shows a greatsword that is too long to fit. Each layer shows a different part of the sword, and a layer change pans along it. The right screen shows the spaceship. For the details, and for how to change the sword, see [docs/oled.md](docs/oled.md).
 
 ### Maintenance keys
 

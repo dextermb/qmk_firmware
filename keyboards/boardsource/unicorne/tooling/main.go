@@ -156,4 +156,8 @@ func main() {
 	if err := writeKeymap(KEYMAP_PATH, keymap); err != nil {
 		log.Fatal(err)
 	}
+
+	if err := writeBitmap(BITMAP_PATH); err != nil {
+		log.Fatal(err)
+	}
 }
