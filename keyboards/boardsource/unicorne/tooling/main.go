@@ -45,7 +45,7 @@ var FIRST_HALF = [...]KeyboardHalf{
 	{
 		rowOne:   Row{"KC_GRV", "KC_1", "KC_2", "KC_3", "KC_4", "KC_5"},
 		rowTwo:   Row{"KC_NO", "KC_EXLM", "KC_AT", "KC_HASH", "KC_DLR", "KC_PERC"},
-		rowThree: Row{"KC_NO", "KC_TILD", "KC_BACKSLASH", "KC_NO", "KC_NO", "KC_NO"},
+		rowThree: Row{"KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO"},
 		rowFour:  ShortRow{"KC_LOPT", "KC_NO", "KC_NO"},
 	},
 	{
@@ -72,7 +72,7 @@ var SECOND_HALF = [...]KeyboardHalf{
 	{
 		rowOne:   Row{"KC_6", "KC_7", "KC_8", "KC_9", "KC_0", "KC_NO"},
 		rowTwo:   Row{"KC_CIRC", "KC_AMPR", "KC_ASTR", "KC_LPRN", "KC_RPRN", "KC_NO"},
-		rowThree: Row{"KC_MINS", "KC_EQL", "KC_NO", "KC_LBRC", "KC_RBRC", "KC_NO"},
+		rowThree: Row{"KC_MINS", "KC_EQL", "KC_LBRC", "KC_RBRC", "KC_BACKSLASH", "KC_TILD"},
 		rowFour:  ShortRow{"MO(2)", "KC_NO", "KC_NO"},
 	},
 	{
