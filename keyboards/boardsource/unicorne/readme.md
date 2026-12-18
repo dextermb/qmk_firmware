@@ -26,9 +26,9 @@ Enter the bootloader in 3 ways:
 
 ## The `rev_1` keymap
 
-The `rev_1` keymap is a personal layout for the 3x6+3 split. A Go program in `tooling/` makes the file `keymaps/rev_1/keymap.json`. It also makes `greatsword_bitmap.h`, the art for the left OLED.
+The `rev_1` keymap is a personal layout for the 3x6+3 split. A Go program in `tooling/` makes the file `keymaps/rev_1/keymap.json`. It also makes `greatsword_bitmap.h` and `panels_bitmap.h`, the art for the two OLED screens.
 
-Do not edit `keymap.json` or `greatsword_bitmap.h` directly, because the next run of the generator replaces them. To change the layout, do these steps:
+Do not edit `keymap.json`, `greatsword_bitmap.h` or `panels_bitmap.h` directly, because the next run of the generator replaces them. To change the layout, do these steps:
 
 1. Edit the layers in `tooling/main.go`. `FIRST_HALF` holds the left half and `SECOND_HALF` holds the right half.
 2. Run the tests:
@@ -95,7 +95,7 @@ The thumb keys have the same function on each layer where possible:
 
 ### OLED screens
 
-The left screen shows a greatsword that is too long to fit. Each layer shows a different part of the sword, and a layer change pans along it. The right screen shows the spaceship. For the details, and for how to change the sword, see [docs/oled.md](docs/oled.md).
+The left screen shows a greatsword that is too long to fit. Each layer shows a different part of the sword, and a layer change pans along it. The right screen shows three manga panels in turn, with a threshold fade between them. For the details, and for how to change the art, see [docs/oled.md](docs/oled.md).
 
 ### Maintenance keys
 

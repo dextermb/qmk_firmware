@@ -160,4 +160,7 @@ func main() {
 	if err := writeBitmap(BITMAP_PATH); err != nil {
 		log.Fatal(err)
 	}
+	if err := writePanels(PANELS_PATH); err != nil {
+		log.Fatal(err)
+	}
 }
