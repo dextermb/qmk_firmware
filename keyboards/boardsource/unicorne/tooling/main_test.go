@@ -14,7 +14,7 @@ func TestBuildLayerPreservesSplit3x6x3Order(t *testing.T) {
 		"KC_LCTL", "KC_Z", "KC_X", "KC_C", "KC_V", "KC_B",
 		"KC_N", "KC_M", "KC_COMM", "KC_DOT", "KC_SLSH", "KC_QUOT",
 		"KC_LGUI", "KC_SPC", "MO(1)",
-		"KC_NO", "KC_ENT", "KC_RALT",
+		"TO(1)", "KC_ENT", "KC_RALT",
 	}
 
 	got := buildLayer(FIRST_HALF[0], SECOND_HALF[0])
