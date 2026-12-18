@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "quantum.h"
 #include "timer.h"
-#include "lib/oled.h"
+#include "greatsword.h"
 
 #ifdef OLED_ENABLE
 
@@ -277,7 +277,7 @@ bool oled_task_kb(void) {
   }
 
   if (is_keyboard_master()) {
-    render_layer_state();
+    greatsword_render();
   }
 
   if (!is_keyboard_master()) {
