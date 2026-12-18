@@ -39,8 +39,8 @@ var FIRST_HALF = [...]KeyboardHalf{
 	{
 		rowOne:   Row{"KC_TAB", "KC_Q", "KC_W", "KC_E", "KC_R", "KC_T"},
 		rowTwo:   Row{"KC_LSFT", "KC_A", "KC_S", "KC_D", "KC_F", "KC_G"},
-		rowThree: Row{"KC_LCTL", "KC_Z", "KC_X", "KC_C", "KC_V", "KC_B"},
-		rowFour:  ShortRow{"KC_LGUI", "KC_SPC", "MO(1)"},
+		rowThree: Row{"KC_LGUI", "KC_Z", "KC_X", "KC_C", "KC_V", "KC_B"},
+		rowFour:  ShortRow{"KC_LCTL", "KC_SPC", "MO(1)"},
 	},
 	{
 		rowOne:   Row{"KC_GRV", "KC_1", "KC_2", "KC_3", "KC_4", "KC_5"},
