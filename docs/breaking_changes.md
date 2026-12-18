@@ -10,25 +10,25 @@ Practically, this means QMK merges the `develop` branch into the `master` branch
 
 ## What has been included in past Breaking Changes?
 
-* [2026 Feb 22](ChangeLog/20260222)
-* [2025 Nov 30](ChangeLog/20251130)
-* [2025 Aug 31](ChangeLog/20250831)
+* [2026 Nov 29](ChangeLog/20261129)
+* [2026 Aug 30](ChangeLog/20260830)
+* [2026 May 31](ChangeLog/20260531)
 * [Older Breaking Changes](breaking_changes_history)
 
 ## When is the next Breaking Change?
 
-The next Breaking Change is scheduled for May 31, 2026.
+The next Breaking Change is scheduled for February 28, 2027.
 
 ### Important Dates
 
-* 2025 Feb 22 - `develop` is tagged with a new release version. Each push to `master` is subsequently merged to `develop` by GitHub actions.
-* 2026 May 3 - `develop` closed to new PRs.
-* 2026 May 3 - Call for testers.
-* 2026 May 17 - Last day for merges -- after this point `develop` is locked for testing and accepts only bugfixes
-* 2026 May 24 - `develop` is locked, only critical bugfix PRs merged.
-* 2026 May 29 - `master` is locked, no PRs merged.
-* 2026 May 31 - Merge `develop` to `master`.
-* 2026 May 31 - `master` is unlocked. PRs can be merged again.
+* 2026 Nov 29 - `develop` is tagged with a new release version. Each push to `master` is subsequently merged to `develop` by GitHub actions.
+* 2027 Jan 31 - `develop` closed to new PRs.
+* 2027 Jan 31 - Call for testers.
+* 2027 Feb 14 - Last day for merges -- after this point `develop` is locked for testing and accepts only bugfixes
+* 2027 Feb 21 - `develop` is locked, only critical bugfix PRs merged.
+* 2027 Feb 26 - `master` is locked, no PRs merged.
+* 2027 Feb 28 - Merge `develop` to `master`.
+* 2027 Feb 28 - `master` is unlocked. PRs can be merged again.
 
 ## What changes will be included?
 

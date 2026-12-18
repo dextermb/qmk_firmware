@@ -80,6 +80,10 @@ static void registered_taps_add(keypos_t key);
 static int8_t registered_tap_find(keypos_t key);
 /** Removes index `i` from the registered_taps array. */
 static void registered_taps_del_index(uint8_t i);
+/** If `record` is the release of a key that was previously settled as tapped,
+ * set tap.count = 1, remove it from the registered_taps array, and return true.
+ */
+static bool registered_taps_match_release(keyrecord_t *record);
 /** Logs the registered_taps array for debugging. */
 static void debug_registered_taps(void);
 
@@ -119,11 +123,13 @@ __attribute__((weak)) bool get_hold_on_other_key_press(uint16_t keycode, keyreco
 #        include "process_auto_shift.h"
 #    endif
 
-#    if defined(FLOW_TAP_TERM)
+#    if defined(FLOW_TAP_TERM) || defined(SPECULATIVE_HOLD_FLOW_TERM)
 static uint16_t flow_tap_prev_keycode = KC_NO;
 static uint16_t flow_tap_prev_time    = 0;
 static bool     flow_tap_expired      = true;
+#    endif // defined(FLOW_TAP_TERM) || defined(SPECULATIVE_HOLD_FLOW_TERM)
 
+#    if defined(FLOW_TAP_TERM)
 static bool flow_tap_key_if_within_term(keyrecord_t *record, uint16_t prev_time);
 #    endif // defined(FLOW_TAP_TERM)
 
@@ -191,11 +197,11 @@ void action_tapping_process(keyrecord_t record) {
     if (IS_EVENT(record.event)) {
         ac_dprintf("\n");
     } else {
-#    ifdef FLOW_TAP_TERM
+#    if defined(FLOW_TAP_TERM) || defined(SPECULATIVE_HOLD_FLOW_TERM)
         if (!flow_tap_expired && TIMER_DIFF_16(record.event.time, flow_tap_prev_time) >= INT16_MAX / 2) {
             flow_tap_expired = true;
         }
-#    endif // FLOW_TAP_TERM
+#    endif // defined(FLOW_TAP_TERM) || defined(SPECULATIVE_HOLD_FLOW_TERM)
     }
 }
 
@@ -254,17 +260,7 @@ bool process_tapping(keyrecord_t *keyp) {
     const keyevent_t event = keyp->event;
 
 #    if defined(CHORDAL_HOLD) || defined(FLOW_TAP_TERM)
-    if (!event.pressed) {
-        const int8_t i = registered_tap_find(event.key);
-        if (i != -1) {
-            // If a tap-hold key was previously settled as tapped, set its
-            // tap.count correspondingly on release.
-            keyp->tap.count = 1;
-            registered_taps_del_index(i);
-            ac_dprintf("Found tap release for [%d]\n", i);
-            debug_registered_taps();
-        }
-    }
+    registered_taps_match_release(keyp);
 #    endif // defined(CHORDAL_HOLD) || defined(FLOW_TAP_TERM)
 
     // state machine is in the "reset" state, no tapping key is to be
@@ -480,7 +476,7 @@ bool process_tapping(keyrecord_t *keyp) {
                                 process_record(&tapping_key);
 
 #    if defined(CHORDAL_HOLD)
-                                if (waiting_buffer_tail != waiting_buffer_head && is_tap_record(&waiting_buffer[waiting_buffer_tail])) {
+                                if (waiting_buffer_tail != waiting_buffer_head && waiting_buffer[waiting_buffer_tail].event.pressed && is_tap_record(&waiting_buffer[waiting_buffer_tail])) {
                                     tapping_key = waiting_buffer[waiting_buffer_tail];
                                     // Pop tail from the queue.
                                     waiting_buffer_tail = (waiting_buffer_tail + 1) % WAITING_BUFFER_SIZE;
@@ -770,17 +766,28 @@ static void speculative_key_press(keyrecord_t *record) {
     if (speculative_keys_find(record->event.key) < num_speculative_keys) {
         return; // Don't trigger: key is already in speculative_keys.
     }
+#        ifdef SPECULATIVE_HOLD_FLOW_TERM
+    if (!flow_tap_expired && TIMER_DIFF_16(record->event.time, flow_tap_prev_time) <= SPECULATIVE_HOLD_FLOW_TERM) {
+        return; // Don't trigger: within flow term of previous key.
+    }
+#        endif // SPECULATIVE_HOLD_FLOW_TERM
 
     const uint16_t keycode = get_record_keycode(record, false);
     if (!IS_QK_MOD_TAP(keycode)) {
         return; // Don't trigger: not a mod-tap key.
     }
 
-    uint8_t mods = mod_config(QK_MOD_TAP_GET_MODS(keycode));
+    uint8_t       mods        = mod_config(QK_MOD_TAP_GET_MODS(keycode));
+    const uint8_t active_mods = get_mods() | speculative_mods;
+#        ifdef SPECULATIVE_HOLD_ONE_KEY
+    if (active_mods != 0) {
+        return; // Don't trigger: some mod is already active.
+    }
+#        endif                // SPECULATIVE_HOLD_ONE_KEY
     if ((mods & 0x10) != 0) { // Unpack 5-bit mods to 8-bit representation.
         mods <<= 4;
     }
-    if ((~(get_mods() | speculative_mods) & mods) == 0) {
+    if ((~active_mods & mods) == 0) {
         return; // Don't trigger: mods are already active.
     }
 
@@ -909,6 +916,22 @@ static void registered_taps_del_index(uint8_t i) {
     }
 }
 
+static bool registered_taps_match_release(keyrecord_t *record) {
+    if (!record->event.pressed) {
+        const int8_t i = registered_tap_find(record->event.key);
+        if (i != -1) {
+            // Key was previously settled as tapped, set its tap.count
+            // correspondingly on release.
+            record->tap.count = 1;
+            registered_taps_del_index(i);
+            ac_dprintf("Found tap release for [%d]\n", i);
+            debug_registered_taps();
+            return true;
+        }
+    }
+    return false;
+}
+
 static void debug_registered_taps(void) {
     ac_dprintf("registered_taps = { ");
     for (int8_t i = 0; i < num_registered_taps; ++i) {
@@ -967,6 +990,7 @@ static void waiting_buffer_chordal_hold_taps_until(keypos_t key) {
             record->tap.count = 1;
             registered_taps_add(record->event.key);
         }
+        registered_taps_match_release(record);
         process_record(record);
         waiting_buffer_tail = (waiting_buffer_tail + 1) % WAITING_BUFFER_SIZE;
 
@@ -988,7 +1012,7 @@ static void waiting_buffer_process_regular(void) {
 }
 #    endif // CHORDAL_HOLD
 
-#    ifdef FLOW_TAP_TERM
+#    if defined(FLOW_TAP_TERM) || defined(SPECULATIVE_HOLD_FLOW_TERM)
 void flow_tap_update_last_event(keyrecord_t *record) {
     const uint16_t keycode = get_record_keycode(record, false);
     // Don't update while a tap-hold key is unsettled.
@@ -1028,7 +1052,9 @@ void flow_tap_update_last_event(keyrecord_t *record) {
     flow_tap_prev_time    = record->event.time;
     flow_tap_expired      = false;
 }
+#    endif // defined(FLOW_TAP_TERM) || defined(SPECULATIVE_HOLD_FLOW_TERM)
 
+#    ifdef FLOW_TAP_TERM
 static bool flow_tap_key_if_within_term(keyrecord_t *record, uint16_t prev_time) {
     const uint16_t idle_time = TIMER_DIFF_16(record->event.time, prev_time);
     if (flow_tap_expired || idle_time >= 500) {
