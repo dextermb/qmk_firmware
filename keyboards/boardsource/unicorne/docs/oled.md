@@ -62,6 +62,14 @@ The right screen shows three original panels in a dark-fantasy manga style:
 Each panel shows for 25 s. Then a threshold fade of 1.4 s goes to the next
 panel: 0.7 s out, then 0.7 s in.
 
+A layer change also moves to the next panel. If a panel is on hold, the fade
+starts at once, and the next panel then holds for the full 25 s. If a fade is
+already in progress, the layer change does nothing more. `MO(1)` counts too, so
+each hold and each release of `MO(1)` changes the panel.
+
+The right half learns the layer from the left half through
+`SPLIT_LAYER_STATE_ENABLE` in `config.h`.
+
 ### The threshold fade
 
 Each pixel of a panel has a grey level from 0 (black) to 7 (lit). A level

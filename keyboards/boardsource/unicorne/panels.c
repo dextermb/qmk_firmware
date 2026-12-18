@@ -19,6 +19,7 @@ static uint8_t  screen[SCREEN_PAGES * SCREEN_ROWS];
 static uint32_t active_ms;
 static uint32_t last_call;
 static bool     started;
+static uint8_t  shown_layer;
 
 static bool hatch(uint8_t level, int16_t col, int16_t row) {
     int16_t a = (col + row) % 64;
@@ -73,14 +74,24 @@ static bool keyboard_active(void) {
 
 void panels_render(void) {
     uint32_t now = timer_read32();
+    uint8_t  layer = get_highest_layer(layer_state);
     if (!started) {
-        started   = true;
-        last_call = now;
+        started     = true;
+        last_call   = now;
+        shown_layer = layer;
     }
     uint32_t step = timer_elapsed32(last_call);
     last_call     = now;
     if (keyboard_active()) {
         active_ms += step;
+    }
+
+    if (layer != shown_layer) {
+        shown_layer       = layer;
+        uint32_t in_cycle = active_ms % PERIOD_MS;
+        if (in_cycle < HOLD_MS) {
+            active_ms += HOLD_MS - in_cycle;
+        }
     }
 
     uint32_t slot     = active_ms / PERIOD_MS;
