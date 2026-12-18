@@ -91,7 +91,7 @@
       "KC_NO",
       "TO(0)",
       "TO(2)",
-      "KC_NO",
+      "KC_ENT",
       "QK_LLCK"
     ],
     [
@@ -106,7 +106,7 @@
       "RM_SATU",
       "RM_NEXT",
       "RM_TOGG",
-      "KC_NO",
+      "QK_BOOT",
       "KC_NO",
       "KC_LEFT",
       "KC_DOWN",
@@ -130,12 +130,12 @@
       "KC_NO",
       "KC_NO",
       "KC_NO",
+      "EE_CLR",
       "KC_NO",
-      "QK_BOOT",
       "KC_NO",
       "TO(1)",
       "TO(3)",
-      "EE_CLR",
+      "KC_ENT",
       "QK_LLCK"
     ],
     [
@@ -179,7 +179,7 @@
       "KC_SPC",
       "TO(2)",
       "KC_NO",
-      "KC_NO",
+      "KC_ENT",
       "QK_LLCK"
     ]
   ],

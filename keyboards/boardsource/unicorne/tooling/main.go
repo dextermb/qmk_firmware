@@ -52,7 +52,7 @@ var FIRST_HALF = [...]KeyboardHalf{
 		rowOne:   Row{"KC_NO", "KC_NO", "KC_UP", "KC_NO", "KC_NO", "KC_NO"},
 		rowTwo:   Row{"KC_NO", "KC_LEFT", "KC_DOWN", "KC_RGHT", "KC_NO", "KC_NO"},
 		rowThree: Row{"KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO"},
-		rowFour:  ShortRow{"QK_BOOT", "KC_NO", "TO(1)"},
+		rowFour:  ShortRow{"KC_NO", "KC_NO", "TO(1)"},
 	},
 	{
 		rowOne:   Row{"KC_ESCAPE", "KC_F1", "KC_F2", "KC_F3", "KC_F4", "KC_F5"},
@@ -73,19 +73,19 @@ var SECOND_HALF = [...]KeyboardHalf{
 		rowOne:   Row{"KC_6", "KC_7", "KC_8", "KC_9", "KC_0", "KC_NO"},
 		rowTwo:   Row{"KC_CIRC", "KC_AMPR", "KC_ASTR", "KC_LPRN", "KC_RPRN", "KC_NO"},
 		rowThree: Row{"KC_MINS", "KC_EQL", "KC_LBRC", "KC_RBRC", "KC_BACKSLASH", "KC_TILD"},
-		rowFour:  ShortRow{"TO(2)", "KC_NO", "QK_LLCK"},
+		rowFour:  ShortRow{"TO(2)", "KC_ENT", "QK_LLCK"},
 	},
 	{
-		rowOne:   Row{"RM_VALU", "RM_HUEU", "RM_SATU", "RM_NEXT", "RM_TOGG", "KC_NO"},
+		rowOne:   Row{"RM_VALU", "RM_HUEU", "RM_SATU", "RM_NEXT", "RM_TOGG", "QK_BOOT"},
 		rowTwo:   Row{"RM_VALD", "RM_HUED", "RM_SATD", "RM_PREV", "ANY(CK_TOGG)", "KC_NO"},
-		rowThree: Row{"KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO"},
-		rowFour:  ShortRow{"TO(3)", "EE_CLR", "QK_LLCK"},
+		rowThree: Row{"KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO", "EE_CLR"},
+		rowFour:  ShortRow{"TO(3)", "KC_ENT", "QK_LLCK"},
 	},
 	{
 		rowOne:   Row{"KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO"},
 		rowTwo:   Row{"KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO"},
 		rowThree: Row{"KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO", "KC_NO"},
-		rowFour:  ShortRow{"KC_NO", "KC_NO", "QK_LLCK"},
+		rowFour:  ShortRow{"KC_NO", "KC_ENT", "QK_LLCK"},
 	},
 }
 
