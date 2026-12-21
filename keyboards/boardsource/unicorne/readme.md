@@ -67,31 +67,24 @@ Layer 1, numbers and symbols:
                         LOPT            TO(0)   | TO(2)   ENT     QK_LLCK
 ```
 
-Layer 2, arrows, RGB, and maintenance:
+Layer 2, function keys, arrows, media, RGB, and maintenance:
 
 ```
-                UP                              | RM_VALU RM_HUEU RM_SATU RM_NEXT RM_TOGG QK_BOOT
-        LEFT    DOWN    RIGHT                   | RM_VALD RM_HUED RM_SATD RM_PREV CK_TOGG
-                                                |                                         EE_CLR
-                                        TO(1)   | TO(3)   ENT     QK_LLCK
+ESC     F1      F2      F3      F4      F5      | F6      F7      F8      F9      F10     BSPC
+LSFT    PREV    UP      NEXT    PLAY            | RM_VALU RM_HUEU RM_SATU RM_NEXT RM_TOGG QK_BOOT
+        LEFT    DOWN    RIGHT                   | RM_VALD RM_HUED RM_SATD RM_PREV CK_TOGG EE_CLR
+                                SPC     TO(1)   |         ENT     QK_LLCK
 ```
 
-Layer 3, function and media keys:
-
-```
-ESC     F1      F2      F3      F4      F5      |
-LSFT            PREV    PLAY    NEXT            |
-                                                |
-                                SPC     TO(2)   |         ENT     QK_LLCK
-```
+`PREV` is above `LEFT`, and `NEXT` is above `RIGHT`. `BSPC` is at the same position as on layer 0.
 
 ### Thumb keys
 
 The thumb keys have the same function on each layer where possible:
 
-* **Inner keys**: These keys change the layer. The right inner key goes to the next layer. The left inner key goes to the previous layer. On layer 0, the left inner key is `MO(1)`, which gives layer 1 only while you hold it. Layer 3 is the last layer, so its right inner key is empty.
+* **Inner keys**: These keys change the layer. The right inner key goes to the next layer. The left inner key goes to the previous layer. On layer 0, the left inner key is `MO(1)`, which gives layer 1 only while you hold it. Layer 2 is the last layer, so its right inner key is empty.
 * **Right middle key**: This key is `KC_ENT` on all layers.
-* **Right outer key**: On layers 1 to 3, this key is `QK_LLCK`, which locks the active layer. For example, hold `MO(1)` and push `QK_LLCK` to stay on layer 1 after you release `MO(1)`.
+* **Right outer key**: On layers 1 and 2, this key is `QK_LLCK`, which locks the active layer. For example, hold `MO(1)` and push `QK_LLCK` to stay on layer 1 after you release `MO(1)`.
 
 ### OLED screens
 
@@ -99,7 +92,7 @@ The left screen shows a greatsword that is too long to fit. Each layer shows a d
 
 ### Maintenance keys
 
-The two maintenance keys are on layer 2, in the far-right column. They are not on the thumbs, so an accidental push is less likely. One empty key is between them.
+The two maintenance keys are on layer 2, in the far-right column. They are not on the thumbs, so an accidental push is less likely. `QK_BOOT` is directly above `EE_CLR`.
 
-* **`QK_BOOT`** (top right): This key starts the bootloader, so that you can flash new firmware.
+* **`QK_BOOT`** (middle row): This key starts the bootloader, so that you can flash new firmware.
 * **`EE_CLR`** (bottom right): This key clears the EEPROM. It erases the stored settings, such as the RGB effect and the clicky state. It does not erase the keymap, because the keymap is in the firmware.
