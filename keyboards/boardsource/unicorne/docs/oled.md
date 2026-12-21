@@ -21,6 +21,9 @@ layer change pans the screen along the sword to the new part.
 | 1 | SYM | 228 | The blade near the guard, and plate 1 |
 | 0 | BASE | 342 | The guard ("BASE"), the grip and the pommel ("0") |
 
+The keymap has three layers, 0 to 2. So the screen never shows the tip and
+plate 3, although `SWORD_STOPS` still holds a stop for them.
+
 The offset is the sword row at the top of the screen. A bump up pans toward the
 tip, and a bump down pans toward the pommel. Every layer change pans,
 `MO(1)` included.
