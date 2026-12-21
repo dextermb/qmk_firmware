@@ -71,7 +71,7 @@ var SECOND_HALF = [...]KeyboardHalf{
 	},
 	{
 		rowOne:   Row{"KC_F6", "KC_F7", "KC_F8", "KC_F9", "KC_F10", "KC_BSPC"},
-		rowTwo:   Row{"RM_VALU", "RM_HUEU", "RM_SATU", "RM_NEXT", "RM_TOGG", "QK_BOOT"},
+		rowTwo:   Row{"RM_VALU", "RM_HUEU", "RM_SATU", "RM_NEXT", "RM_TOGG", "KC_NO"},
 		rowThree: Row{"RM_VALD", "RM_HUED", "RM_SATD", "RM_PREV", "ANY(CK_TOGG)", "EE_CLR"},
 		rowFour:  ShortRow{"KC_NO", "KC_ENT", "QK_LLCK"},
 	},

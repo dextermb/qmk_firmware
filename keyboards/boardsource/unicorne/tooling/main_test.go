@@ -52,7 +52,7 @@ func TestBuildKeymapMergesNavigationAndFunctionLayer(t *testing.T) {
 		"KC_ESCAPE", "KC_F1", "KC_F2", "KC_F3", "KC_F4", "KC_F5",
 		"KC_F6", "KC_F7", "KC_F8", "KC_F9", "KC_F10", "KC_BSPC",
 		"KC_LSFT", "KC_MEDIA_PREV_TRACK", "KC_UP", "KC_MEDIA_NEXT_TRACK", "KC_MEDIA_PLAY_PAUSE", "KC_NO",
-		"RM_VALU", "RM_HUEU", "RM_SATU", "RM_NEXT", "RM_TOGG", "QK_BOOT",
+		"RM_VALU", "RM_HUEU", "RM_SATU", "RM_NEXT", "RM_TOGG", "KC_NO",
 		"KC_NO", "KC_LEFT", "KC_DOWN", "KC_RGHT", "KC_NO", "KC_NO",
 		"RM_VALD", "RM_HUED", "RM_SATD", "RM_PREV", "ANY(CK_TOGG)", "EE_CLR",
 		"KC_NO", "KC_SPC", "TO(1)",

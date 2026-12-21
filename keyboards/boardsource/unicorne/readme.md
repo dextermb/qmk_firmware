@@ -22,7 +22,7 @@ Enter the bootloader in 3 ways:
 
 * **Bootmagic reset**: Hold down the key at (0,0) in the matrix (the top left key) and plug in the keyboard
 * **Physical reset button**: Briefly press the button on the back of the PCB
-* **Keycode in layout**: Press the key mapped to `QK_BOOT` if it is available. In the `rev_1` keymap, it is the top-right key of layer 2.
+* **Keycode in layout**: Press the key mapped to `QK_BOOT` if it is available. The `rev_1` keymap does not have this key, so use one of the other two ways.
 
 ## The `rev_1` keymap
 
@@ -71,7 +71,7 @@ Layer 2, function keys, arrows, media, RGB, and maintenance:
 
 ```
 ESC     F1      F2      F3      F4      F5      | F6      F7      F8      F9      F10     BSPC
-LSFT    PREV    UP      NEXT    PLAY            | RM_VALU RM_HUEU RM_SATU RM_NEXT RM_TOGG QK_BOOT
+LSFT    PREV    UP      NEXT    PLAY            | RM_VALU RM_HUEU RM_SATU RM_NEXT RM_TOGG
         LEFT    DOWN    RIGHT                   | RM_VALD RM_HUED RM_SATD RM_PREV CK_TOGG EE_CLR
                                 SPC     TO(1)   |         ENT     QK_LLCK
 ```
@@ -90,9 +90,8 @@ The thumb keys have the same function on each layer where possible:
 
 The left screen shows a greatsword that is too long to fit. Each layer shows a different part of the sword, and a layer change pans along it. The right screen shows three manga panels in turn, with a threshold fade between them. For the details, and for how to change the art, see [docs/oled.md](docs/oled.md).
 
-### Maintenance keys
+### Maintenance key
 
-The two maintenance keys are on layer 2, in the far-right column. They are not on the thumbs, so an accidental push is less likely. `QK_BOOT` is directly above `EE_CLR`.
+The maintenance key is on layer 2, in the bottom-right corner. It is not on the thumbs, so an accidental push is less likely. The key above it is empty.
 
-* **`QK_BOOT`** (middle row): This key starts the bootloader, so that you can flash new firmware.
-* **`EE_CLR`** (bottom right): This key clears the EEPROM. It erases the stored settings, such as the RGB effect and the clicky state. It does not erase the keymap, because the keymap is in the firmware.
+* **`EE_CLR`**: This key clears the EEPROM. It erases the stored settings, such as the RGB effect and the clicky state. It does not erase the keymap, because the keymap is in the firmware.
